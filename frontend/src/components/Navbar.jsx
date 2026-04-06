@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ShieldCheck, LayoutDashboard, User as UserIcon } from 'lucide-react'
+import { ShieldCheck, LayoutDashboard, User as UserIcon, Info } from 'lucide-react'
 
 const Navbar = ({ user }) => {
 
@@ -17,6 +17,10 @@ const Navbar = ({ user }) => {
             <Link to="/" className="nav-link">
               <LayoutDashboard size={20} />
               <span>Dashboard</span>
+            </Link>
+            <Link to="/about" className="nav-link">
+              <Info size={20} />
+              <span>About</span>
             </Link>
             <div className="user-profile">
               <UserIcon size={20} className="user-icon" />

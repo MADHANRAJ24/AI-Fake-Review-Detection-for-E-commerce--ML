@@ -45,11 +45,14 @@ def generate_pdf_report(stats, history):
     pdf.cell(30, 10, 'Sentiment', 1, 1, 'C', 1)
     
     for item in history:
-        content = item['content'][:50].replace('\n', ' ')
+        # Sanitize content for Latin-1 (standard FPDF limitation)
+        content = item['content'][:100].replace('\n', ' ')
+        content = "".join([c if ord(c) < 256 else '?' for c in content])
+        
         pdf.cell(100, 10, content, 1)
         pdf.cell(30, 10, item['classification'].capitalize(), 1)
         pdf.cell(30, 10, f"{item['authenticity_score']}%", 1)
         pdf.cell(30, 10, item['sentiment'].capitalize(), 1)
-        pdf.ln(0)
+        pdf.ln(10) # Added positive ln to move to next row
         
     return pdf.output(dest='S') # Returns bytes string in fpdf

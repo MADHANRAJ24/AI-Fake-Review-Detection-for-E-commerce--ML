@@ -1,0 +1,10 @@
+flask
+flask-cors
+flask-sqlalchemy
+flask-jwt-extended
+transformers
+torch
+pandas
+fpdf
+scikit-learn
+python-dotenv
